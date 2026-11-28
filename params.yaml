@@ -1,0 +1,15 @@
+data:
+  raw_train: data/raw/train.csv
+  raw_later: data/raw/later.csv
+  raw_holdout: data/raw/holdout_features.csv
+  processed_train: data/processed/train_clean.csv
+
+cleaning:
+  unit_mixup_col: feed_kg
+  unit_mixup_group: Cluster A
+  unit_mixup_factor: 1000
+  stuck_sensor_col: fodder_price_rs
+  stuck_start: "2026-04-23"
+  stuck_end: "2026-05-08"
+  target_typo_threshold: 1500.0
+  target_typo_factor: 10.0
