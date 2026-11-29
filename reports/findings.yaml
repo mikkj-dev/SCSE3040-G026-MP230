@@ -33,21 +33,22 @@ tracking:
   experiment_name: mp230-milk-collection
   best_run_id: 059bc5120f1d4ba48e5b73285024f6d4
   registered_model_name: mp230-milk-regressor
-  champion_version: 1
+  champion_version: 2
 monitoring:
   psi:
-    cows: null
-    buffaloes: null
-    fodder_price_rs: null
-    temp_c: null
-    vet_visits: null
-    feed_kg: null
-  most_drifted_feature: null
+    cows: 4.945739123266992
+    buffaloes: 0.018512932747291537
+    fodder_price_rs: 0.07997791149247636
+    temp_c: 0.01879758568467405
+    vet_visits: 0.022252743055096825
+    feed_kg: 0.012480515081386846
+    litres_per_day: 2.974353757826349
+  most_drifted_feature: cows
   mae_by_group:
-    Cluster A: null
-    Cluster B: null
-    Cluster C: null
-  worst_served_group: null
-  mae_v1_on_check: null
-  mae_v2_on_check: null
-  decision: null
+    Cluster A: 305.4721893861246
+    Cluster B: 64.51801739469
+    Cluster C: 56.45962233265708
+  worst_served_group: Cluster A
+  mae_v1_on_check: 131.54605405382486
+  mae_v2_on_check: 88.9088210255516
+  decision: promote

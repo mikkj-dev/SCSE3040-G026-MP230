@@ -10,6 +10,7 @@ from sklearn.metrics import mean_absolute_error
 from mlflow.tracking import MlflowClient
 from .clean import load_params
 from .model import FEATURES, TARGET, features, make_pipeline
+from .registry import snapshot_version
 
 
 def main():
@@ -49,6 +50,7 @@ def main():
         mlflow.log_metric("validation_mae", scores[best])
         info = mlflow.sklearn.log_model(pipeline, name="model")
         version = mlflow.register_model(info.model_uri, cfg["registered_model_name"])
+        snapshot_version(cfg["registered_model_name"], version.version)
         MlflowClient().set_registered_model_alias(cfg["registered_model_name"], "champion", version.version)
         Path("models").mkdir(exist_ok=True)
         joblib.dump(pipeline, "models/model.joblib")

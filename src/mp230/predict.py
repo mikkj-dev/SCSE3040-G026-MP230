@@ -5,6 +5,7 @@ import mlflow.sklearn
 import pandas as pd
 from .clean import load_params
 from .model import features
+from .registry import load_champion
 
 
 def main():
@@ -14,7 +15,7 @@ def main():
         raise ValueError("Holdout record_id must be present, non-null and unique")
     mlflow.set_tracking_uri("sqlite:///mlflow.db")
     name = params["model"]["registered_model_name"]
-    model = mlflow.sklearn.load_model(f"models:/{name}@champion")
+    model = load_champion(name)
     predictions = model.predict(features(holdout))
     output = Path("predictions/holdout_predictions.csv")
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,22 @@
+artifact_path: file:///C:/Users/adtiya/Documents/Codex/2026-11-29/f/work/repo/mlruns/1/models/m-c695925e9fd84cf3b4664fa11297ad41/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.10.11
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.5.2
+mlflow_version: 3.1.0
+model_id: m-c695925e9fd84cf3b4664fa11297ad41
+model_size_bytes: 3187
+model_uuid: m-c695925e9fd84cf3b4664fa11297ad41
+prompts: null
+run_id: 059bc5120f1d4ba48e5b73285024f6d4
+utc_time_created: '2026-11-29 12:26:02.360335'
