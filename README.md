@@ -8,7 +8,7 @@
 - S24CSEU2587 — TusharPadirVijay
 - S24CSEU2045 — IshaanYadav
 - S24CSEU2599 — MehulJakhmola (Data Lead)
-- S24CSEU2578 — VarunSingh
+- S24CSEU2578 — VarunSingh (Model Lead)
 - S24CSEU0961 — Navyagupta
 
 ## Model training and holdout predictions
