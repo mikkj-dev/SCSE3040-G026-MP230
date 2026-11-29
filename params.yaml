@@ -13,3 +13,10 @@ cleaning:
   stuck_end: "2026-05-08"
   target_typo_threshold: 1500.0
   target_typo_factor: 10.0
+
+model:
+  experiment_name: mp230-milk-collection
+  registered_model_name: mp230-milk-regressor
+  validation_fraction: 0.2
+  seed: 42
+  candidates: [ridge, forest, boosting]
