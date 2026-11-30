@@ -1,6 +1,8 @@
 """HTTP interface for the milk-collection champion model."""
 import json
 import logging
+import time
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 import sys
@@ -14,8 +16,20 @@ MODEL_PATH = Path(__file__).resolve().parents[1] / "models" / "model.joblib"
 
 
 class JsonFormatter(logging.Formatter):
+    """One JSON object per log line. Never include request values (no personal data)."""
+
+    EXTRA_FIELDS = ("prediction", "latency_ms")
+
     def format(self, record):
-        return json.dumps({"level": record.levelname, "event": record.getMessage()})
+        payload = {
+            "timestamp": datetime.fromtimestamp(record.created, tz=timezone.utc).isoformat(),
+            "level": record.levelname,
+            "event": record.getMessage(),
+        }
+        for key in self.EXTRA_FIELDS:
+            if hasattr(record, key):
+                payload[key] = getattr(record, key)
+        return json.dumps(payload)
 
 
 logger = logging.getLogger("mp230.prediction")
@@ -55,7 +69,10 @@ def health():
 
 @app.post("/predict")
 def predict(request: PredictionRequest):
+    start = time.perf_counter()
     row = pd.DataFrame([request.model_dump()])
     prediction = float(get_model().predict(row)[0])
-    logger.info("prediction_completed")
+    latency_ms = round((time.perf_counter() - start) * 1000, 2)
+    logger.info("prediction_completed",
+                extra={"prediction": round(prediction, 2), "latency_ms": latency_ms})
     return {"prediction": prediction}
